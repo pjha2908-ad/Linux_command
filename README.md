@@ -1269,6 +1269,130 @@
 	</ul>
 </td>
 </tr>
+
+<tr>
+	<td><code>vgs</code></td>
+	<td>The vgs command is used in Linux LVM (Logical Volume Manager) to display a clean, high-level summary of your Volume Groups (VGs). It allows you to quickly see how many 		disks are pooled together, how many virtual partitions (Logical Volumes) have been carved out, and how much total free space is left in the pool.<br>
+		<b>Output: <br>-----------</b><br>
+		<table>
+			<tr>
+				<th>VG</th>
+				<th>#PV</th>
+				<th>#LV</th>
+				<th>#SN</th>
+				<th>Attr</th>
+				<th>VSize</th>
+				<th>VFree</th>
+			</tr>
+			<tr>
+				<td>ubuntu-vg</td>
+				<td>1</td>
+				<td>1</td>
+				<td>0</td>
+				<td>wz--n-</td>
+				<td>&lt;196.95g</td>
+				<td>0</td>
+			</tr>
+		</table>
+		<ul>
+			<li><b>VG: </b>The name of the <b>Volume Group.</b></li>
+			<li><b>#PV: </b>The number of <b>Physical Volumes</b> (physical disks or partitions) assigned to this group.</li>
+			<li><b>#LV: </b>The number of <b>Logical Volumes</b> (virtual partitions) created inside this group.</li>
+			<li><b>#SN: </b>The number of LVM <b>Snapshots</b> currently active.</li>
+			<li><b>Attr: </b>Status attributes. The most common is wz--n-, which breaks down to:</li><br>
+				<ul>
+					<li><b>w: </b>Writeable</li>
+					<li><b>z: </b>Resizable</li>
+					<li><b>n: </b>Normal allocation policy</li>
+				</ul>
+			<li><b>VSize: </b>The total aggregated storage capacity of the entire Volume Group.</li>
+			<li><b>VFree: </b>The remaining free space available in the pool to either create new Logical Volumes or expand existing ones.</li>
+		</ul>
+	</td>
+</tr>
+
+<tr>
+	<td><code>vgcfgbackup</code></td>
+	<td>The <b>vgcfgbackup</b> command is used in Linux to manually back up the layout and metadata of your Volume Groups (VG). It saves a text-based blueprint of how your LVM 		setup is structured—including all Physical Volumes (PVs), Volume Groups (VGs), and Logical Volumes (LVs).<br>
+		<b><mark>sudo vgcfgbackup</mark></b><br>
+		By default, LVM automatically saves these backup configuration files into the <b>/etc/lvm/backup/ </b>directory, named exactly after the Volume Group itself. We can 			change it using below cmd:<br>
+		<b><mark>sudo vgcfgbackup -f /tmp/vgbackup-$(date+%d-%m-%y)</mark></b>
+	</td>
+</tr>
+
+<tr>
+	<td><code>vgcfgrestore</code></td> 
+	<td>The <b>vgcfgrestore</b> command is used in Linux to restore the metadata layout and structural blueprint of a Volume Group (VG) from a text-based backup file.<br>
+		<b><mark>sudo vgcfgrestore [options] VolumeGroupName</mark></b>
+	</td>
+</tr>
+
+<tr>
+	<td><code>Kill -s SIGCHLD &lt;ppid&gt;</code></td>
+	<td>Send the SIGCHLD signal</td>
+</tr>
+
+<tr>
+	<td><code>ip -s link<br>OR<br>ip -stats link</code></td>
+	<td>Displays detailed performance statistics for all network interfaces on a system.</td>
+</tr>
+
+<tr>
+	<td><code>chroot</code></td>
+	<td><b><mark>change root</mark><br>
+		It is an operation that changes the apparent root directory (/) for the current running process and its children. A program run inside this modified environment cannot 		see or access files outside the designated directory tree. This isolated environment is commonly referred to as a <b>"chroot jail".</b><br>
+		<ul>
+			<li><b>System Recovery: </b>Fixing a broken system from a Live USB (e.g., reinstalling the GRUB bootloader, rebuilding initramfs, or resetting a forgotten root 					password).</li>
+			<li><b>Package Building: </b>Compiling software inside a clean, isolated environment to ensure host packages do not interfere.</li>
+			<li><b>Software Portability & Compatibility: </b>Running an entirely separate Linux distribution (or a 32-bit environment on a 64-bit host).</li>
+		</ul>
+	</td>
+</tr>
+
+<tr>
+	<td><code>lsns</code></td>
+	<td>See namespaces currently in use.</td>
+</tr>
+
+<tr>
+	<td><code>/proc/&lt;pid&gt;/ns</code></td>
+	<td>Show namespaces in use by the process.</td>
+</tr>
+
+<tr>
+	<td><code>unshare --fork --mount-proc -p -U zsh</code></td>
+	<td>unshare command can be used to run processes in new namespaces. unshare command will isolate(unshare) the new environment from the current namespace.<br>
+		<b><mark>unshare --fork --mount-proc -p -U zsh</mark></b>to run zsh in its own user and process namespace.
+	</td>
+</tr>
+
+<tr>
+	<td><code>nsenter</code></td>
+	<td>The Linux command <b>nsenter</b> (short for <b>namespace</b> enter) is a powerful administration utility that allows you to execute programs within the namespaces of 			other existing processes. While chroot limits a process to a specific directory tree, nsenter takes isolation context much further.<br>
+		<ul>
+			<li><b>chroot: </b> Only isolates the filesystem (/).</li>
+			<li><b>nsenter: </b>Can isolate everything. It allows you to enter specific kernel-partitioned namespaces, including:
+				<ul>
+					<li><b>-net (Network): </b>Access the target's unique IP addresses, routing tables, and firewall rules.</li>
+					<li><b>--pid (Process ID): </b>View the process tree exactly as the target container sees it.</li>
+					<li><b>--mount (Mount): </b>See the specific filesystem layout and mount points of the target.</li>
+					<li><b>--ipc / --uts / --user / --cgroup / --time: </b>Inter-process communication, hostname, user mappings, control groups, and independent
+						system clocks. </li>
+				</ul>
+			</li><br>
+			<mark><b>nscenter -a -t 3974 ps aux</b></mark>
+			<li><b>-t: </b>identifies the process ID of the namespace process.</li>
+			<li><b>-a: </b>just a reference to all the namespaces that this process might be running.</li>
+		</ul>
+	</td>
+</tr>
+
+<tr>
+	<td><code>systemd-nspawn</code></td>
+	<td>The Linux command <b>systemd-nspawn</b> is a built-in utility that <b>spawns a command or an entire Linux operating system inside a lightweight namespace
+		container.</b>
+	</td>
+</tr>
 </table>
 
 <h3>Gdb commands: </h3>
